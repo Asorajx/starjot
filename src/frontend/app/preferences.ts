@@ -315,6 +315,9 @@ export function applyTheme() {
   document.documentElement.dataset.tips = preferences.tips ? 'on' : 'off';
   document.documentElement.dataset.reduceAnimations = preferences.reduceAnimations ? 'on' : 'off';
   document.documentElement.dataset.density = preferences.density;
+
+  /* The browser's own bar takes the page colour (--bg, and --dark-page in app/dark-palette.css). */
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', shownTheme() === 'dark' ? '#18191b' : '#f7f9fc');
 }
 
 export function getPreferences() {

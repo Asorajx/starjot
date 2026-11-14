@@ -4,13 +4,14 @@
 
 /* Emoji are drawn with Twemoji (flat, the same on every system; see public/fonts/LICENSE.md), */
 /* first in the app's font list. Its ranges hold only emoji, so letters, digits, arrows and */
-/* symbols the app uses as text (→, ✓, ▪) keep the normal font, and the file only loads once an */
-/* emoji is shown. Emoji newer than the font (Unicode 15 and later) fall back to the system's. */
+/* symbols the app uses as text (→, ✓, ▪, ☆, ✦) keep the normal font, and the file only loads */
+/* once an emoji is shown. The U+2600-27BF block is listed in pieces to leave out ☆ (2606), */
+/* ✓ (2713) and ✦ (2726). Emoji newer than the font (Unicode 15 and later) fall back to the system's. */
 @font-face {
   font-family: "Starjot Emoji";
   src: url("/fonts/Twemoji.Mozilla.ttf") format("truetype");
   font-display: swap;
-  unicode-range: U+1F000-1FAFF, U+2600-27BF, U+231A-231B, U+2328, U+23CF, U+23E9-23F3, U+23F8-23FA, U+24C2, U+25B6, U+25C0, U+25FB-25FE, U+2934-2935, U+2B1B-2B1C, U+2B50, U+2B55, U+3297, U+3299, U+200D, U+20E3, U+FE0F, U+E0020-E007F;
+  unicode-range: U+1F000-1FAFF, U+2600-2605, U+2607-2712, U+2714-2725, U+2727-27BF, U+231A-231B, U+2328, U+23CF, U+23E9-23F3, U+23F8-23FA, U+24C2, U+25B6, U+25C0, U+25FB-25FE, U+2934-2935, U+2B1B-2B1C, U+2B50, U+2B55, U+3297, U+3299, U+200D, U+20E3, U+FE0F, U+E0020-E007F;
 }
 
 
@@ -116,6 +117,47 @@ p {
 .startup-placeholder p {
   color: #606d82;
   font-size: 14px;
+}
+
+/* Before the app sets a theme, a computer in dark mode gets a dark page and message, so */
+/* there is no white flash. The colours match app/dark-palette.css. */
+/* shortcut: follows the computer, not a theme chosen in Settings; an inline script in index.html would cover that. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    background: #18191b;
+    color: #e2e4e7;
+    color-scheme: dark;
+  }
+
+  :root:not([data-theme]) .startup-placeholder {
+    background: #1f2023;
+    border-color: #2e3034;
+  }
+
+  :root:not([data-theme]) .startup-placeholder p {
+    color: #a6a9b0;
+  }
+}
+
+/* Counts, dates and times keep digits the same width, so numbers line up down a column. */
+.category-count,
+.tab-count,
+.search-count,
+.find-count,
+.members-count,
+.work-note-count,
+.board-counts,
+.timeline-count,
+.timeline-dates,
+.work-list-start,
+.work-list-end,
+.recent-time,
+.reminder-row-time,
+.inbox-row-time,
+.starjot-home-date,
+.date-picker-grid,
+.date-picker-time {
+  font-variant-numeric: tabular-nums;
 }
 
 /* With reduced motion turned on, every transition and animation finishes at once, so nothing */
