@@ -66,4 +66,4 @@ If PowerShell blocks npm, use `npm.cmd install` and `npm.cmd run dev` instead.
 
 ## Documentation
 
-Full project report: [P04-starjot.pdf](P04-starjot.pdf)
+Full project report: [P04-starjot.md](docs/P04-starjot.md)
