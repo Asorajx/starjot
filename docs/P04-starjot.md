@@ -2,7 +2,9 @@
 
 Personal Project 04
 
-2 November 2026
+Completed: 2 November 2026
+
+Last updated: 14 November 2026
 
 ## 1. Overview
 
