@@ -1,10 +1,10 @@
-# Starjot
-
-Personal Project 04
-
-Completed: 2 November 2026
+# Project 04 - Starjot
 
 Last updated: 14 November 2026
+
+Duration: 10 October - 2 November 2026
+
+Source code: [github.com/Asorajx/starjot](https://github.com/Asorajx/starjot)
 
 ## 1. Overview
 
@@ -14,7 +14,7 @@ It combines a note editor and canvas with project views, helping users capture i
 
 ### 1.1 Problem
 
-Notes, ideas, and project tasks can become scattered across different tools. This can make it harder to find information, connect related notes, and keep track of ongoing work.
+When notes, canvases and project tasks are kept in separate tools, there is no direct link between a task and the notes behind it, and finding something means checking each tool in turn.
 
 ### 1.2 Solution
 
@@ -22,41 +22,25 @@ Starjot brings notes and project organisation together in a single workspace. Us
 
 ### 1.3 Goals
 
-- Make it easy to capture and organise information
+- Capture and organise notes and ideas in one place
 - Keep notes and project work accessible in one workspace
 - Support different ways of viewing and managing work
 - Allow users to find and connect related information
 - Save workspace data locally in the browser
 
-### 1.4 Features
+### 1.4 Key Features
 
 | Feature | Description |
 |---|---|
-| Notespace | Create, edit, organise, and search notes. |
-| Rich Text Editing | Format note content and work with blocks, links, images, and tables. |
-| Canvas | Arrange ideas visually using canvas boxes and drawings. |
-| Categories & Organisation | Group notes into categories, star notes, and use different note views. |
-| Links & Backlinks | Connect related content and find references between notes. |
-| Import & Export | Import supported files and export notes or canvas content. |
-| Boardspace | Organise project work using summary, list, board, and timeline views. |
-| Reminders & Inbox | Set note reminders and review notifications in the inbox. |
-| Search | Find information across the workspace. |
-| Local Storage | Save workspace data and preferences in the browser. |
+| Notespace | Create, edit, organise and search notes with rich text, images, tables and links. |
+| Canvas | Arrange ideas visually with boxes and drawings. |
+| Linked Notes | Connect related notes and see which notes link back to each one. |
+| Import & Export | Bring in notes from common file types and export notes or canvases. |
+| Boardspace | Plan project work in summary, list, board and timeline views. |
+| Reminders & Inbox | Set reminders in notes and review them in an inbox when they are due. |
+| Local Storage | Everything is saved in the browser, with no account needed. |
 
 ## 2. Scope
-
-### 2.1 In Scope
-
-- Creating, editing, and organising notes
-- Rich text, images, tables, links, and drawings
-- Canvas-based idea organisation
-- Categories, starred notes, and search
-- Importing and exporting supported content
-- Project organisation through summary, list, board, and timeline views
-- Reminders and an inbox
-- Locally saved workspace data and preferences
-
-### 2.2 Out of Scope
 
 The current implementation does not provide:
 
@@ -64,19 +48,49 @@ The current implementation does not provide:
 - Real-time collaboration between users
 - A server-hosted workspace
 
-## 3. Setup & Design
+## 3. Requirements
 
-### 3.1 Technology Stack
+### 3.1 Functional Requirements
 
-Starjot is a client-side web application built with:
+| ID | Requirement |
+|---|---|
+| FR-01 | Create, edit, delete and search notes. |
+| FR-02 | Format note content as blocks, with links, images, tables and drawings. |
+| FR-03 | Group notes into categories, and star notes to keep them at hand. |
+| FR-04 | Place boxes and drawings on a canvas, and export it as PNG, PDF, Markdown or text. |
+| FR-05 | Link notes to each other, and list the notes that link to the current one. |
+| FR-06 | Import notes from Markdown, HTML, text, CSV and PDF files. |
+| FR-07 | Export notes as PDF, HTML, Markdown or text. |
+| FR-08 | Show project work in summary, list, board and timeline views. |
+| FR-09 | Add a notification to the inbox when a reminder in a note comes due, kept unread until it is opened. |
+| FR-10 | Search across the whole workspace from one search window. |
+| FR-11 | Save notes, categories, project work, the inbox and preferences in the browser. |
+| FR-12 | Keep a copy of any saved data that cannot be read, instead of overwriting it. |
 
-- React and TypeScript for the application interface and behaviour
-- CSS for styling
-- Vite for development and building
-- Browser storage for locally saved data
-- Vitest for automated testing
+### 3.2 Non-Functional Requirements
 
-### 3.2 System Architecture
+| ID | Category | Requirement |
+|---|---|---|
+| NFR-01 | Privacy | No accounts or server. All data stays in the current browser. |
+| NFR-02 | Reliability | Damaged saved data is copied to its own key before anything replaces it, so it can be recovered. |
+| NFR-03 | Usability | Light and dark themes. |
+| NFR-04 | Maintainability | Storage code is kept apart from the interface, so the storage method can be replaced later. |
+| NFR-05 | Maintainability | Type-checking, the tests and the build run on every push and pull request. |
+
+## 4. Setup & Design
+
+### 4.1 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Application interface |
+| TypeScript | Application behaviour and type safety |
+| CSS | Styling |
+| Vite | Development and building |
+| Browser storage | Locally saved data |
+| Vitest | Automated testing |
+
+### 4.2 System Architecture
 
 Starjot separates the user interface, shared data types, and browser storage into different parts of the project.
 
@@ -85,25 +99,31 @@ Starjot separates the user interface, shared data types, and browser storage int
 - Storage modules read and save workspace data and preferences in the browser.
 - Search and shared components support navigation and interaction across the application.
 
-### 3.3 Design Decisions
+### 4.3 Design Decisions
 
 - Notes and project work are placed in the same application so related information is easier to access.
-- Project work can be viewed as a list, board, or timeline depending on the user's needs.
+- Project work can be viewed in different ways from one shared set of data.
 - Notes can contain structured content as well as visual canvas elements.
-- Workspace data is stored locally, allowing the application to work without a server-hosted account.
-- Storage logic is separated from the interface to make it easier to maintain or replace later.
 
-### 3.4 Running the Project
+### 4.4 Installation & Usage
 
-Install the project dependencies with npm install, then run npm run dev to start the development server.
+Starjot runs in the browser at [asorajx.github.io/starjot](https://asorajx.github.io/starjot/#home), with nothing to install.
 
-## 4. Methodology
+To run it from source, run `npm install`, then `npm run dev`, and open the local address shown in the terminal.
+
+## 5. Methodology
 
 Starjot was developed as a modular application, with separate areas for notes, project work, storage, and shared interface components.
 
 Features are supported by automated tests covering application behaviour, storage, editing, import and export, and other workspace functions. The project also includes type checking and a production build as part of its checks.
 
-## 5. Limitations & Risks
+## 6. Testing & Findings
+
+Starjot includes automated tests for areas such as note editing, storage, search, reminders, canvas, import and export, and project views. The tests are in [tests](../tests).
+
+The automated tests provide repeatable checks, but they do not replace manual review of the interface and browser-specific behaviour.
+
+## 7. Limitations & Risks
 
 - Workspace data is stored in the current browser and may be lost if browser storage is cleared or becomes unavailable.
 - Local data is not automatically synchronised between devices.
@@ -112,16 +132,7 @@ Features are supported by automated tests covering application behaviour, storag
 - Reminders depend on the application and browser environment; they should not be treated as a guaranteed notification service.
 - Complex editing and canvas content may behave differently across browsers or screen sizes.
 
-## 6. Testings and Findings
-
-Starjot includes automated tests for areas such as note editing, storage, search, reminders, canvas, import and export, and project views.
-
-- Run `npm test` to run the automated test suite.
-- Run `npm run check` to run type checking, tests, and the production build.
-
-The automated tests provide repeatable checks, but they do not replace manual review of the interface and browser-specific behaviour.
-
-## 7. Challenges
+## 8. Challenges
 
 | Challenge | How it was handled |
 |---|---|
@@ -129,7 +140,13 @@ The automated tests provide repeatable checks, but they do not replace manual re
 | Presenting project work in different ways | Boardspace provides summary, list, board, and timeline views of project work. |
 | Keeping locally saved data usable | Storage modules handle reading and writing workspace data and retain copies of damaged data where possible. |
 
-## 8. Improvements
+## 9. Lessons Learned
+
+- Split a complex editor into independent modules. Separating text, images, tables, links and drawings made each kind of content easier to add and fix on its own.
+- Build several views on one shared set of data. Summary, list, board and timeline stay in step because none of them keeps its own copy.
+- Keep damaged data instead of discarding it. A saved copy leaves a way to recover work when something goes wrong.
+
+## 10. Future Improvements
 
 - **Desktop Application**
   - Develop an installable Windows application, with macOS support planned afterwards.

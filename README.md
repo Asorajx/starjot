@@ -1,69 +1,43 @@
+<img src="public/favicon.svg" alt="" width="64">
+
 # Starjot
 
-Starjot is a browser-based workspace for notes and project work. It brings writing, visual ideas, and task organisation together in one application.
+[![CI/CD](https://github.com/Asorajx/starjot/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Asorajx/starjot/actions/workflows/ci-cd.yml)
+
+Starjot is a browser-based workspace for notes and project work. It brings writing, visual ideas and task organisation together in one application.
 
 The current version stores workspace data locally in the browser.
 
-## Overview
-
-Starjot provides two spaces: Notespace for creating and organising notes, and Boardspace for managing project work. Users can write and format notes, develop ideas on a canvas, and view work as a list, board, or timeline.
-
-## Goals
-
-- Make it easy to capture and organise information
-- Keep notes and project work in one workspace
-- Support both written and visual thinking
-- Provide different ways to view and manage work
-- Make related information easier to find and connect
-- Keep workspace data locally accessible
+![A note open in Starjot](docs/images/starjot.jpg)
 
 ## Features
 
-- Rich text notes with images, tables, links, and drawings
+- Rich text notes with images, tables, links and drawings, plus import and export
 - Canvas notes for visual ideas
-- Categories, starred notes, and search
-- Note links and backlinks
-- Import and export for supported formats
-- Project summary, list, board, and timeline views
-- Work items, sprints, and project members
+- Categories, starred notes, search, and links between notes
+- Project summary, list, board and timeline views, with sprints and members
 - Reminders and an inbox
-- Light and dark themes and appearance settings
-- Local workspace storage
-- Responsive layout
+- Light and dark themes
 
-## Technology Stack
+## Live demo
 
-| Technology | Purpose |
-| --- | --- |
-| React | Application interface |
-| TypeScript | Application logic and type safety |
-| CSS | Styling and responsive layout |
-| Vite | Development server and production build |
-| Browser storage | Local workspace persistence |
-| Vitest | Automated testing |
+Use Starjot in your browser at [asorajx.github.io/starjot](https://asorajx.github.io/starjot/#home). There's nothing to install.
 
-## Getting started
+## Running from source
 
-To run Starjot locally, clone or download the repository and follow the steps below. If you use the hosted website, no installation is needed.
-
-Install Node.js and npm, then open a terminal in the project folder.
-
-Install the dependencies:
+You'll need Node.js and npm. Open a terminal in the project folder, then install the dependencies and start the development server:
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Open the local address shown in the terminal.
-
-If PowerShell blocks npm, use `npm.cmd install` and `npm.cmd run dev` instead.
+Starjot is built with React, TypeScript and Vite.
 
 ## Documentation
 
-Full project report: [P04-starjot.md](docs/P04-starjot.md)
+- [Project report](docs/P04-starjot.md)
+
+## Feedback
+
+Report a bug or suggest a feature on [GitHub Issues](https://github.com/Asorajx/starjot/issues).

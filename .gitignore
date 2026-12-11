@@ -6,9 +6,7 @@ dist/
 src/frontend/app/dark-theme.css
 
 # Local notes and documentation kept off GitHub
-docs/*
-!docs/P04-starjot.md
-assets/README.md
+/local/
 
 # Local editor settings
 .vscode/
